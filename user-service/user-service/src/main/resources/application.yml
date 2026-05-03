@@ -1,0 +1,16 @@
+server:
+  port: 8081
+
+spring:
+  datasource:
+    url: jdbc:postgresql://localhost:5432/stockdb?TimeZone=Asia/Kolkata
+    username: postgres
+    password: secret
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+
+jwt:
+  secret: 3cfa76ef14937c1c0ea519f8fc057a80fcd04a7dd0a50e27e5fd6b5cb391h98f
+  expiration: 86400000

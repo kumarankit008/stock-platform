@@ -1,0 +1,30 @@
+server:
+  port: 8084
+
+spring:
+  datasource:
+    url: jdbc:postgresql://localhost:5432/stockdb?TimeZone=Asia/Kolkata
+    username: postgres
+    password: secret
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+  data:
+    redis:
+      host: localhost
+      port: 6379
+  kafka:
+    bootstrap-servers: localhost:9092
+    producer:
+      key-serializer: org.apache.kafka.common.serialization.StringSerializer
+      value-serializer: org.springframework.kafka.support.serializer.JsonSerializer
+
+jwt:
+  secret: 3cfa76ef14937c1c0ea519f8fc057a80fcd04a7dd0a50e27e5fd6b5cb391h98f
+  expiration: 86400000
+
+price:
+  poll:
+    symbols: AAPL,GOOGL,INFY,MSFT
+    interval: 60000

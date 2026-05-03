@@ -1,0 +1,19 @@
+server:
+  port: 8086
+
+spring:
+  kafka:
+    bootstrap-servers: localhost:9092
+    consumer:
+      group-id: notification-group
+      auto-offset-reset: earliest
+      key-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+      value-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+
+jwt:
+  secret: 3cfa76ef14937c1c0ea519f8fc057a80fcd04a7dd0a50e27e5fd6b5cb391h98f
+  expiration: 86400000
+
+news:
+  service:
+    url: http://localhost:8085
